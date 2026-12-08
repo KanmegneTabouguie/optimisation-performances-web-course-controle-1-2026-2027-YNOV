@@ -16,28 +16,27 @@ class GalaxyRepository extends ServiceEntityRepository
         parent::__construct($registry, Galaxy::class);
     }
 
-    //    /**
-    //     * @return Galaxy[] Returns an array of Galaxy objects
-    //     */
-    //    public function findByExampleField($value): array
-    //    {
-    //        return $this->createQueryBuilder('g')
-    //            ->andWhere('g.exampleField = :val')
-    //            ->setParameter('val', $value)
-    //            ->orderBy('g.id', 'ASC')
-    //            ->setMaxResults(10)
-    //            ->getQuery()
-    //            ->getResult()
-    //        ;
-    //    }
+    public function chargerCarrousel(): array
+    {
+        $connexion = $this->getEntityManager()->getConnection();
+        $fiches = $connexion->fetchAllAssociative('SELECT title, description, modele FROM galaxy');
+        $photosParModele = [];
+        $photos = $connexion->iterateAssociative(<<<'SQL'
+            SELECT mf.modeles_id, f.filename_disk
+            FROM modeles_files mf
+            JOIN directus_files f ON f.id = mf.directus_files_id
+            WHERE EXISTS (SELECT 1 FROM galaxy g WHERE g.modele = mf.modeles_id)
+            ORDER BY length(mf.id), mf.id
+            SQL);
 
-    //    public function findOneBySomeField($value): ?Galaxy
-    //    {
-    //        return $this->createQueryBuilder('g')
-    //            ->andWhere('g.exampleField = :val')
-    //            ->setParameter('val', $value)
-    //            ->getQuery()
-    //            ->getOneOrNullResult()
-    //        ;
-    //    }
+        foreach ($photos as $photo) {
+            $photosParModele[$photo['modeles_id']][] = ['filename_disk' => $photo['filename_disk']];
+        }
+
+        foreach ($fiches as $index => $fiche) {
+            $fiches[$index]['files'] = $photosParModele[$fiche['modele']] ?? [];
+        }
+
+        return $fiches;
+    }
 }
