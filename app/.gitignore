@@ -3,3 +3,6 @@
 /public/assets/
 /assets/vendor/
 ###< symfony/asset-mapper ###
+
+# Variantes WebP générées par bin/images-carousel.py
+/public/photos/

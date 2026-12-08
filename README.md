@@ -52,6 +52,10 @@ You only have access to the application source code and the database. You don't 
 
 The pull request containing the programming solutions you chose to do in your analysis document. 
 
+## Images du carrousel
+
+Depuis la racine du dépôt, exécuter `python3 app/bin/images-carousel.py` avant le premier démarrage et après une modification des photos. Le script nécessite Python avec Pillow et la prise en charge de WebP. Il écrit les variantes dans `app/public/photos/`. En déploiement, générer ces fichiers avant la mise en ligne ou les copier depuis la machine de build. Les originaux restent accessibles en cliquant sur les images.
+
 ## Installation
 
 ```bash

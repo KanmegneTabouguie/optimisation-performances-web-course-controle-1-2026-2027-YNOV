@@ -1,0 +1,8 @@
+.photo-principale, .photo-principale img { display: block; width: 100%; }
+.photo-principale img { height: auto; }
+.vignettes { display: flex; flex-wrap: wrap; justify-content: center; gap: .5rem; }
+.vignettes img { display: block; width: 84px; height: 56px; }
+@media (max-width: 700px) {
+    .fiche { flex-direction: column; }
+    .fiche > div { width: 100%; }
+}
